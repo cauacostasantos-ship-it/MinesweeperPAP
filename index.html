@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Minesweeper Arena</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+
+<body class="theme-default">
+    <div class="background-animation" id="bg-icons"></div>
+
+    <!-- TELA DE LOGIN/REGISTRO -->
+    <div id="auth-screen" class="container">
+        <h1>🎮 Minesweeper Arena</h1>
+        
+        <!-- Abas Login/Registro -->
+        <div class="auth-tabs">
+            <button id="tab-login" class="active" onclick="switchAuthTab('login')">Login</button>
+            <button id="tab-register" onclick="switchAuthTab('register')">Registar</button>
+        </div>
+
+        <!-- Formulário de Login -->
+        <div id="form-login" class="auth-form">
+            <input type="text" id="login-username" placeholder="Seu nick..." maxlength="9" autocomplete="off">
+            <input type="password" id="login-password" placeholder="Senha..." maxlength="100" autocomplete="off">
+            <button onclick="handleLogin()" class="btn-main">Entrar</button>
+        </div>
+
+        <!-- Formulário de Registro -->
+        <div id="form-register" class="auth-form" style="display: none;">
+            <input type="text" id="register-username" placeholder="Escolha seu nick..." maxlength="9" autocomplete="off">
+            <input type="password" id="register-password" placeholder="Crie uma senha..." maxlength="100" autocomplete="new-password">
+            <input type="password" id="register-password2" placeholder="Confirme a senha..." maxlength="100" autocomplete="new-password">
+            <button onclick="handleRegister()" class="btn-main">Criar Conta</button>
+        </div>
+
+        <p id="auth-message" style="color: #ff6b6b; margin-top: 15px;"></p>
+    </div>
+
+    <!-- TELA DE SELEÇÃO DE DIFICULDADE -->
+    <div id="difficulty-screen" class="container" style="display: none;">
+        <h1>Bem-vindo, <span id="welcome-username"></span>!</h1>
+        <div class="form-group">
+            <select id="difficulty-select" onchange="changeDifficultyBackground()">
+                <option value="facil">Fácil (9x9)</option>
+                <option value="medio">Médio (16x16)</option>
+                <option value="dificil">Difícil (16x30)</option>
+            </select>
+            <button onclick="startGame()" class="btn-main">Jogar</button>
+        </div>
+        <button onclick="handleLogout()" class="btn-exit" style="margin-top: 15px;">Sair da Conta</button>
+    </div>
+
+    <!-- ARENA DO JOGO -->
+    <div id="game-arena" class="arena-container" style="display: none;">
+        <div class="sidebar">
+            <h3>🏆 TOP 10</h3>
+            <div id="ranking-table-container"></div>
+            <button class="btn-exit" onclick="backToMenu()">Menu Principal</button>
+            <button class="btn-restart" onclick="restartGame()">Reiniciar</button>
+        </div>
+
+        <div class="main-game">
+            <div class="game-header">
+                <div class="status-group">
+                    <span id="display-name" style="font-weight: bold; color: #fff;"></span>
+                </div>
+                <div class="status-group">
+                    <span class="icon">🚩</span>
+                    <span id="mines-count">10</span>
+                </div>
+                <div class="status-group">
+                    <span class="icon">⏱️</span>
+                    <span id="timer">00:00</span>
+                </div>
+            </div>
+            <div id="game-board"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

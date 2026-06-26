@@ -1,0 +1,317 @@
+/* Reset padrão */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    background: #111;
+    color: white;
+}
+
+/* Fundos por Dificuldade */
+.facil-bg { 
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+}
+.medio-bg { 
+    background: linear-gradient(135deg, #f57f17 0%, #f9a825 100%);
+}
+.dificil-bg { 
+    background: linear-gradient(135deg, #b71c1c 0%, #c62828 100%);
+}
+
+/* Animação de Fundo (Emojis) */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.floating-icon {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.15;
+    animation: fall linear infinite;
+    top: -50px;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Container */
+.container {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 40px;
+    border-radius: 15px;
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    min-width: 400px;
+}
+
+/* Abas de Autenticação */
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.auth-tabs button {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-tabs button.active {
+    background: #fff;
+    color: #111;
+    font-weight: bold;
+}
+
+.auth-tabs button:hover {
+    transform: translateY(-2px);
+}
+
+/* Formulários de Autenticação */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+}
+
+input, select {
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    outline: none;
+    width: 100%;
+}
+
+input:focus, select:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+/* Arena e Sidebar */
+.arena-container {
+    display: flex;
+    gap: 30px;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 15px;
+    align-items: flex-start;
+    z-index: 10;
+    max-width: 98vw;
+    overflow-x: auto;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 250px;
+}
+
+.main-game {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 15px;
+    width: 100%;
+    height: 100%;
+}
+
+/* Botões */
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.2s;
+    font-size: 1rem;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-main {
+    background: #fff;
+    color: #111;
+}
+
+.btn-restart {
+    background: #3498db;
+    color: white;
+    border: 1px solid #fff;
+}
+
+.btn-exit {
+    background: #555;
+    color: white;
+}
+
+/* Tabela Rank */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 5px;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+th {
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Tabuleiro do Jogo */
+#game-board {
+    display: grid;
+    gap: 2px;
+    background: #333;
+    padding: 3px;
+    border-radius: 5px;
+    margin: 0 auto;
+    border: 4px solid #444;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    flex: 1;
+    align-self: center;
+    justify-self: center;
+}
+
+.cell {
+    width: 35px;
+    height: 35px;
+    background: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    border-radius: 2px;
+    transition: 0.1s;
+}
+
+.cell:hover {
+    background: #666;
+}
+
+.cell.revealed {
+    background: #eee;
+    color: #111;
+    cursor: default;
+}
+
+.cell.revealed:hover {
+    background: #eee;
+}
+
+.cell.mine-hit {
+    background: #ff0000;
+    animation: blink 0.3s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: 1; }
+    to { opacity: 0.6; }
+}
+
+/* Cabeçalho da Arena */
+.game-header {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px 25px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+}
+
+.status-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-family: 'Courier New', Courier, monospace;
+    color: #00ff00;
+}
+
+.icon {
+    font-size: 1.5rem;
+}
+
+#display-name {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#mines-count {
+    font-weight: bold;
+    font-size: 1.4rem;
+    color: #ffffff;
+    text-shadow: 1px 1px 2px #000;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container {
+        min-width: 90vw;
+        padding: 20px;
+    }
+    
+    .arena-container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+    }
+}
